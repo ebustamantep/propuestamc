@@ -1,0 +1,3318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Propuesta Reestructuración Empresarial — MotoCentro Los Llanos C.A.</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #e8eef7;
+      --ink: #0b132b;
+      --ink-muted: #334155;
+      --ink-light: #475569;
+      --navy-950: #091128;
+      --navy-900: #0f1b38;
+      --navy-800: #1a2c56;
+      --primary: #1d4ed8;
+      --primary-soft: rgba(29, 78, 216, 0.11);
+      --emerald: #047857;
+      --emerald-soft: rgba(4, 120, 87, 0.12);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.13);
+      --violet: #6d28d9;
+      --violet-soft: rgba(109, 40, 217, 0.11);
+      --border: #cbd5e1;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 50px rgba(7, 13, 31, 0.16);
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #10b981, #f59e0b);
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--transition);
+    }
+
+    .navbar.scrolled {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.94rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--navy-900), var(--primary));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.15rem;
+      list-style: none;
+      min-width: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.42rem 0.62rem;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.44rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn-primary-sm {
+      border: none;
+      background: var(--navy-900);
+      color: #fff;
+      padding: 0.46rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary-sm:hover {
+      background: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.28), transparent 45%),
+                  radial-gradient(circle at 85% 75%, rgba(16, 185, 129, 0.2), transparent 45%),
+                  linear-gradient(145deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+      color: #fff;
+      padding: 5rem 0 4.5rem;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.25); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: #cbd5e1;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn-hero-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.82rem 1.4rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-hero-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-hero-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.82rem 1.4rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-hero-secondary:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Client Meta Card */
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .meta-list {
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .meta-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: 0.88rem;
+    }
+
+    .meta-label {
+      color: #94a3b8;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .meta-value {
+      color: #f8fafc;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .kpi-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    .kpi-mini {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+    }
+
+    .kpi-mini strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #34d399;
+      line-height: 1.2;
+    }
+
+    .kpi-mini span {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    /* Section Headers */
+    .section-head {
+      margin-bottom: 2.5rem;
+      max-width: 760px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Objective Banner */
+    .objective-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+      border: 1px solid #dbeafe;
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 1.65rem 2rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2.25rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+
+    .objective-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+    }
+
+    .objective-banner h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--navy-900);
+    }
+
+    .objective-banner p {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Value Cards */
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .value-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .value-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--emerald));
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .value-card:hover::after {
+      opacity: 1;
+    }
+
+    .vc-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .vc-icon.blue { background: var(--primary-soft); color: var(--primary); }
+    .vc-icon.green { background: var(--emerald-soft); color: var(--emerald); }
+    .vc-icon.amber { background: var(--amber-soft); color: var(--amber); }
+    .vc-icon.violet { background: var(--violet-soft); color: var(--violet); }
+
+    .value-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--ink);
+    }
+
+    .value-card p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Modules Explorer */
+    .modules-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--navy-900);
+      color: #fff;
+      border-color: var(--navy-900);
+    }
+
+    .modules-layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .module-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .module-tab {
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .module-tab:hover {
+      border-color: #93c5fd;
+      background: #f8faff;
+    }
+
+    .module-tab.active {
+      background: var(--navy-900);
+      color: #fff;
+      border-color: var(--navy-900);
+      box-shadow: var(--shadow-md);
+      transform: translateX(4px);
+    }
+
+    .module-tab.hidden {
+      display: none;
+    }
+
+    .mt-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .mt-code {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .module-tab.active .mt-code {
+      background: rgba(255, 255, 255, 0.16);
+      color: #60a5fa;
+    }
+
+    .mt-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.3;
+    }
+
+    .mt-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .tag-early {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .module-tab.active .tag-early {
+      background: rgba(16, 185, 129, 0.25);
+      color: #6ee7b7;
+    }
+
+    .tag-spec {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .module-tab.active .tag-spec {
+      background: rgba(245, 158, 11, 0.25);
+      color: #fcd34d;
+    }
+
+    .module-detail-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      min-height: 370px;
+      box-shadow: var(--shadow-sm);
+      animation: fadeSlide 0.28s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .md-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .md-header h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .md-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .md-features {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .md-feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+    }
+
+    .md-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .md-feature strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 0.2rem;
+      font-size: 0.96rem;
+    }
+
+    .md-feature p {
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    .md-sublist {
+      margin-top: 0.5rem;
+      padding-left: 1.1rem;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    /* Flow Simulator */
+    .flow-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .event-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .event-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.65rem 1.05rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .event-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .event-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    }
+
+    .flow-stage {
+      background: var(--navy-950);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flow-diagram {
+      display: grid;
+      grid-template-columns: 0.9fr auto 1.1fr auto 1.2fr;
+      gap: 1rem;
+      align-items: stretch;
+      margin-bottom: 1.75rem;
+    }
+
+    .flow-node {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .flow-node.origin {
+      border-color: rgba(96, 165, 250, 0.5);
+      background: rgba(37, 99, 235, 0.16);
+    }
+
+    .flow-node.ops {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .flow-node.fin {
+      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .flow-node-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+    }
+
+    .flow-node h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .flow-node ul {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .flow-node ul li {
+      position: relative;
+      padding-left: 1rem;
+    }
+
+    .flow-node ul li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: #60a5fa;
+      font-weight: 700;
+    }
+
+    .flow-arrow {
+      display: grid;
+      place-items: center;
+      color: #60a5fa;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .touched-modules {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .touched-label {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-right: 0.4rem;
+      font-weight: 600;
+    }
+
+    .mod-chip {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+      color: #64748b;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.25s ease;
+    }
+
+    .mod-chip.lit {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.5);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.25);
+    }
+
+    .flow-matrix-wrap {
+      display: none;
+      margin-top: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flow-matrix-wrap.visible {
+      display: block;
+    }
+
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table.matrix th {
+      background: var(--navy-900);
+      color: #fff;
+      text-align: left;
+      padding: 0.9rem 1rem;
+      font-weight: 600;
+    }
+
+    table.matrix td {
+      padding: 0.95rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink-muted);
+    }
+
+    table.matrix tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Roadmap / Phases */
+    .phases-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stepper-track {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .step-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      position: relative;
+    }
+
+    .step-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .step-btn.active {
+      background: var(--navy-900);
+      color: #fff;
+      border-color: var(--navy-900);
+      box-shadow: var(--shadow-md);
+    }
+
+    .step-num {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-btn.active .step-num {
+      color: #60a5fa;
+    }
+
+    .step-btn h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .phase-detail {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .phase-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+    }
+
+    .phase-box-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .phase-box.deliverable {
+      border-left: 4px solid var(--emerald);
+    }
+
+    .phase-box.deliverable .phase-box-label {
+      color: var(--emerald);
+    }
+
+    .phase-nav-footer {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.5rem;
+    }
+
+    /* Tech Specs & RBAC */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .tech-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .tech-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tech-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .tech-card p {
+      font-size: 0.91rem;
+      color: var(--ink-muted);
+    }
+
+    .rbac-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .rbac-bar strong {
+      font-size: 0.88rem;
+      color: var(--navy-900);
+      margin-right: 0.25rem;
+    }
+
+    .rbac-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+    }
+
+    /* Organization & Governance */
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.35rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .dept-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dept-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .dept-card.fiscal::before { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .dept-card.sales::before { background: linear-gradient(90deg, #2563eb, #3b82f6); }
+    .dept-card.inventory::before { background: linear-gradient(90deg, #059669, #10b981); }
+
+    .dept-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .dept-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .dept-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .dept-badge.amber { background: var(--amber-soft); color: var(--amber); }
+    .dept-badge.blue { background: var(--primary-soft); color: var(--primary); }
+    .dept-badge.green { background: var(--emerald-soft); color: var(--emerald); }
+
+    .dept-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.3;
+    }
+
+    .dept-roles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .role-tag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .dept-list {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .dept-list li {
+      position: relative;
+      padding-left: 1.15rem;
+    }
+
+    .dept-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    .gov-box {
+      background: var(--navy-950);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .gov-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .gov-header h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .gov-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .gov-tab {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+      padding: 0.52rem 0.95rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .gov-tab:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .gov-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .gov-panel {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+      align-items: start;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .gov-panel-main h4 {
+      font-size: 1.15rem;
+      color: #60a5fa;
+      margin-bottom: 0.6rem;
+    }
+
+    .gov-panel-main p {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .gov-deliverables {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+    }
+
+    .gov-deliverables-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #34d399;
+      margin-bottom: 0.75rem;
+    }
+
+    .gov-deliverables ul {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .gov-deliverables ul li {
+      padding-left: 1.1rem;
+      position: relative;
+    }
+
+    .gov-deliverables ul li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    @media (max-width: 960px) {
+      .gov-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .vc-illus {
+      width: 100%;
+      height: 112px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Interactive Ecosystem Diagram */
+    .eco-diagram-wrap {
+      background: var(--navy-950);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-md);
+      color: #fff;
+    }
+
+    .eco-diagram-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .eco-diagram-head span {
+      font-size: 0.82rem;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .eco-svg {
+      width: 100%;
+      height: auto;
+      max-height: 250px;
+      display: block;
+    }
+
+    .eco-node {
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .eco-node:hover {
+      transform: scale(1.04);
+    }
+
+    .eco-node.active rect.node-box {
+      stroke: #34d399;
+      stroke-width: 2.8;
+      filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.45));
+    }
+
+    .eco-flow-line {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 18s linear infinite;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -240; }
+    }
+
+    /* Interactive Org Chart */
+    .orgchart-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .orgchart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .orgchart-head h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .orgchart-head span {
+      font-size: 0.82rem;
+      color: var(--ink-light);
+    }
+
+    .org-svg {
+      width: 100%;
+      height: auto;
+      max-height: 270px;
+      display: block;
+    }
+
+    .org-node {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .org-node:hover {
+      transform: translateY(-2px);
+    }
+
+    .org-node.active rect.org-box {
+      stroke-width: 2.8;
+      filter: drop-shadow(0 6px 14px rgba(37, 99, 235, 0.2));
+    }
+
+    .org-info-strip {
+      margin-top: 1rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1.1rem;
+      font-size: 0.9rem;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    /* Slide Presentation Mode */
+    body.presentation-mode {
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body.presentation-mode .scroll-progress,
+    body.presentation-mode footer {
+      display: none !important;
+    }
+
+    body.presentation-mode .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.presentation-mode .brand {
+      color: var(--ink);
+    }
+
+    body.presentation-mode .nav-links {
+      display: none;
+    }
+
+    body.presentation-mode .slide-unit {
+      display: none !important;
+      height: calc(100vh - 60px);
+      overflow-y: auto;
+      padding: 2.25rem 0 5.5rem !important;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    body.presentation-mode section.slide-unit {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body.presentation-mode section.modules-section,
+    body.presentation-mode section.phases-section {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    body.presentation-mode .slide-unit.slide-active {
+      display: block !important;
+    }
+
+    body.presentation-mode .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .slide-hud {
+      position: fixed;
+      bottom: 1.15rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1050;
+      background: rgba(15, 27, 56, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    body.presentation-mode .slide-hud {
+      display: flex;
+    }
+
+    .hud-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .hud-btn:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .hud-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .hud-btn.exit {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .hud-btn.exit:hover {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .hud-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hud-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      padding: 0;
+    }
+
+    .hud-dot.active {
+      background: #34d399;
+      width: 22px;
+      border-radius: 999px;
+    }
+
+    .hud-counter {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      white-space: nowrap;
+      padding: 0 0.25rem;
+    }
+
+    /* Closing & Signatures */
+    .closing-card {
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 2.75rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .closing-card h2 {
+      font-size: 1.65rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .closing-card > p {
+      color: #cbd5e1;
+      max-width: 820px;
+      margin-bottom: 2.25rem;
+      font-size: 1rem;
+    }
+
+    .signatures {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .sig-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+    }
+
+    .sig-line {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.35);
+      margin: 1.6rem 0 0.85rem;
+    }
+
+    .sig-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .sig-role {
+      font-size: 0.86rem;
+      color: #93c5fd;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--ink-light);
+      font-size: 0.84rem;
+    }
+
+    /* Modal Personalizar */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 13, 31, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 1100;
+      display: none;
+      place-items: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 500px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-head h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--ink-light);
+      line-height: 1;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 0.9rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.58rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .form-group input:focus {
+      outline: 2px solid var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .modules-layout,
+      .phase-detail,
+      .signatures {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-diagram {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-arrow {
+        transform: rotate(90deg);
+        padding: 0.25rem 0;
+      }
+
+      .stepper-track {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .slide-hud {
+        width: calc(100% - 1rem);
+        max-width: 440px;
+        border-radius: 16px;
+        padding: 0.5rem 0.65rem;
+        gap: 0.4rem;
+        justify-content: space-between;
+        bottom: 0.6rem;
+      }
+
+      .hud-dots {
+        display: none;
+      }
+
+      .hud-counter {
+        font-size: 0.74rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 150px;
+      }
+
+      .hud-btn {
+        padding: 0.38rem 0.6rem;
+        font-size: 0.74rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 1rem;
+      }
+
+      section {
+        padding: 2.75rem 0;
+      }
+
+      .nav-inner {
+        padding: 0.55rem 0.9rem;
+        gap: 0.5rem;
+      }
+
+      .brand {
+        font-size: 0.8rem;
+        gap: 0.45rem;
+        white-space: normal;
+        line-height: 1.15;
+        max-width: 175px;
+      }
+
+      .brand-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 0.78rem;
+      }
+
+      .btn-primary-sm,
+      .btn-ghost {
+        padding: 0.38rem 0.6rem;
+        font-size: 0.74rem;
+      }
+
+      .hero {
+        padding: 2.75rem 0 2.5rem;
+      }
+
+      .hero-panel {
+        padding: 1.25rem;
+      }
+
+      .hero-cta a {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .meta-item {
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+
+      .meta-value {
+        text-align: left;
+      }
+
+      .objective-banner {
+        flex-direction: column;
+        padding: 1.25rem;
+        gap: 0.85rem;
+      }
+
+      .value-grid,
+      .dept-grid,
+      .tech-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .eco-diagram-wrap,
+      .orgchart-wrap {
+        padding: 1.15rem;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .eco-svg,
+      .org-svg {
+        min-width: 620px;
+      }
+
+      .module-detail-card,
+      .flow-stage,
+      .gov-box,
+      .phase-detail,
+      .closing-card {
+        padding: 1.25rem;
+      }
+
+      .module-detail-card {
+        min-height: auto;
+      }
+
+      .event-btn,
+      .gov-tab {
+        width: 100%;
+        text-align: left;
+      }
+
+      .filter-btn {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.78rem;
+      }
+
+      body.presentation-mode .slide-unit {
+        height: calc(100dvh - 54px);
+        padding: 1.5rem 0 5rem !important;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .stepper-track {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .navbar, .scroll-progress, .hero-cta, .filter-bar, .flow-controls, .phase-nav-footer, .nav-actions, .modal-backdrop {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .hero {
+        background: #0f1b38 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .flow-matrix-wrap {
+        display: block !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      section {
+        padding: 2rem 0;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon">RE</span>
+        <span>Propuesta Reestructuración Empresarial</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#objetivos">Objetivos</a></li>
+        <li><a href="#modulos">6 Módulos</a></li>
+        <li><a href="#flujo">Flujo Vivo</a></li>
+        <li><a href="#organizacion">Estructura</a></li>
+        <li><a href="#fases">Implementación</a></li>
+        <li><a href="#arquitectura">Tecnología</a></li>
+        <li><a href="#cierre">Cierre</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-primary-sm" id="toggleSlideMode" style="background: linear-gradient(135deg, #2563eb, #059669);" title="Presentar como diapositivas">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Diapositivas
+        </button>
+        <button class="btn-ghost" id="openCustomModal" style="display: none;" title="Personalizar datos del cliente y consultores">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Personalizar
+        </button>
+        <button class="btn-primary-sm" onclick="window.print()" title="Imprimir o guardar como PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          PDF
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero slide-unit" data-slide-title="Portada Ejecutiva" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Propuesta Técnica y Comercial
+        </div>
+        <h1>Sistema Integral de Gestión <span>Administrativa, Financiera y Fiscal</span></h1>
+        <p class="hero-sub">
+          Implementación sobre plataforma <strong>Dolibarr ERP &amp; CRM</strong> mediante arquitectura de módulos a medida, diseñada específicamente para la realidad operativa, comercial y tributaria de <strong class="dyn-client">MotoCentro Los Llanos C.A.</strong>.
+        </p>
+        <div class="hero-cta">
+          <a href="#modulos" class="btn-hero-primary">
+            Explorar los 6 Módulos
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#flujo" class="btn-hero-secondary">
+            Simulador de Flujo Transaccional
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <div class="meta-list">
+          <div class="meta-item">
+            <span class="meta-label">Cliente</span>
+            <span class="meta-value dyn-client">MotoCentro Los Llanos C.A.</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Lugar y Fecha</span>
+            <span class="meta-value"><span class="dyn-city">[Ciudad]</span>, <span class="dyn-date">[Fecha]</span></span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Plataforma Base</span>
+            <span class="meta-value">Dolibarr ERP &amp; CRM + Módulos a Medida</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Alcance</span>
+            <span class="meta-value">6 Módulos ERP + Reestructuración y Formalización</span>
+          </div>
+        </div>
+        <div class="kpi-mini-grid">
+          <div class="kpi-mini">
+            <strong>6 Módulos</strong>
+            <span>Ecosistema 100% interconectado</span>
+          </div>
+          <div class="kpi-mini">
+            <strong>4 Fases</strong>
+            <span>Entrega temprana desde Fase 1</span>
+          </div>
+          <div class="kpi-mini">
+            <strong>0 Licencias</strong>
+            <span>Sin costos recurrentes por usuario</span>
+          </div>
+          <div class="kpi-mini">
+            <strong>Tiempo Real</strong>
+            <span>P&amp;L, Reservas IVA/ISLR y Divisas</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- Section 1: Objetivos y Propuesta de Valor -->
+  <section id="objetivos" class="slide-unit" data-slide-title="Objetivos y Propuesta de Valor">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">1. Visión Estratégica</span>
+        <h2>Objetivos Estratégicos y Propuesta de Valor</h2>
+        <p>Un ecosistema empresarial integral diseñado para eliminar la doble digitación, blindar el patrimonio y automatizar el cumplimiento tributario.</p>
+      </div>
+
+      <div class="objective-banner reveal">
+        <div class="objective-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <div>
+          <h3>Objetivo General</h3>
+          <p>Centralizar la operación administrativa, comercial, logística y tributaria en una única fuente de verdad, eliminando reprocesos manuales y dotando a la dirección de visibilidad financiera en tiempo real para la toma de decisiones estratégicas.</p>
+        </div>
+      </div>
+
+      <div class="value-grid reveal">
+        <article class="value-card">
+          <div class="vc-illus" aria-hidden="true">
+            <svg width="210" height="92" viewBox="0 0 210 92" fill="none">
+              <rect x="8" y="10" width="194" height="72" rx="10" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5"/>
+              <rect x="20" y="22" width="60" height="10" rx="4" fill="#dbeafe"/>
+              <rect x="20" y="38" width="44" height="18" rx="4" fill="#2563eb"/>
+              <text x="27" y="51" fill="#ffffff" font-size="9" font-weight="700" font-family="sans-serif">P&amp;L LIVE</text>
+              <path d="M96 64 L118 48 L138 54 L162 32 L188 24" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="162" cy="32" r="3.5" fill="#10b981"/>
+              <circle cx="188" cy="24" r="4" fill="#2563eb"/>
+              <rect x="96" y="68" width="92" height="6" rx="3" fill="#eef2f9"/>
+            </svg>
+          </div>
+          <h3>Blindaje Financiero y Cambiario en Tiempo Real</h3>
+          <p>Visibilidad inmediata de la rentabilidad real, flujo de caja, Estado de Resultados y reservas preventivas de impuestos (IVA e ISLR), con actualización cambiaria continua para proteger el patrimonio frente a fluctuaciones monetarias.</p>
+        </article>
+
+        <article class="value-card">
+          <div class="vc-illus" aria-hidden="true">
+            <svg width="210" height="92" viewBox="0 0 210 92" fill="none">
+              <rect x="12" y="26" width="40" height="40" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+              <text x="21" y="50" fill="#059669" font-size="10" font-weight="800" font-family="sans-serif">FOB</text>
+              <path d="M56 46 H74" stroke="#10b981" stroke-width="2" stroke-dasharray="3 3"/>
+              <rect x="78" y="26" width="48" height="40" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+              <text x="85" y="44" fill="#1d4ed8" font-size="8.5" font-weight="700" font-family="sans-serif">ADUANA</text>
+              <text x="86" y="55" fill="#475569" font-size="8" font-family="sans-serif">+Flete/Seg</text>
+              <path d="M130 46 H148" stroke="#10b981" stroke-width="2" stroke-dasharray="3 3"/>
+              <rect x="152" y="20" width="46" height="52" rx="8" fill="#059669"/>
+              <text x="159" y="44" fill="#ffffff" font-size="8.5" font-weight="700" font-family="sans-serif">COSTO</text>
+              <text x="162" y="56" fill="#d1fae5" font-size="8.5" font-weight="700" font-family="sans-serif">REAL</text>
+            </svg>
+          </div>
+          <h3>Exactitud en Costos de Importación</h3>
+          <p>Control integral de cada expediente de importación y prorrateo automático de todos los gastos asociados hasta el almacén, garantizando precios de venta competitivos y márgenes reales.</p>
+        </article>
+
+        <article class="value-card">
+          <div class="vc-illus" aria-hidden="true">
+            <svg width="210" height="92" viewBox="0 0 210 92" fill="none">
+              <rect x="24" y="14" width="110" height="64" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>
+              <rect x="36" y="26" width="54" height="7" rx="3" fill="#fef3c7"/>
+              <rect x="36" y="39" width="84" height="6" rx="3" fill="#f1f5f9"/>
+              <rect x="36" y="50" width="72" height="6" rx="3" fill="#f1f5f9"/>
+              <rect x="36" y="61" width="60" height="6" rx="3" fill="#f1f5f9"/>
+              <circle cx="158" cy="46" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <path d="M148 46 L155 53 L169 39" stroke="#d97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>Cumplimiento Fiscal Preventivo</h3>
+          <p>Automatización de la totalidad de los Libros Fiscales y generación estructurada de papeles de trabajo listos para soportar las declaraciones impositivas, minimizando riesgos de sanciones o contingencias tributarias.</p>
+        </article>
+
+        <article class="value-card">
+          <div class="vc-illus" aria-hidden="true">
+            <svg width="210" height="92" viewBox="0 0 210 92" fill="none">
+              <rect x="22" y="20" width="46" height="24" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+              <rect x="82" y="20" width="46" height="24" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+              <rect x="142" y="20" width="46" height="24" rx="6" fill="#7c3aed"/>
+              <rect x="52" y="52" width="106" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text x="68" y="66" fill="#475569" font-size="9" font-weight="700" font-family="sans-serif">0 LICENCIAS / USUARIO</text>
+            </svg>
+          </div>
+          <h3>Escalabilidad sin Costos Ocultos</h3>
+          <p>Implementación sobre ERP Dolibarr mediante arquitectura modular propia, evitando el pago de licencias recurrentes por usuario y permitiendo adaptar el sistema al crecimiento futuro de la organización.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: 6 Módulos del Sistema -->
+  <section id="modulos" class="modules-section slide-unit" data-slide-title="Ecosistema de 6 Módulos">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">2. Arquitectura Funcional</span>
+        <h2>Módulos del Sistema</h2>
+        <p>El ecosistema está estructurado en seis (6) módulos interconectados que garantizan la trazabilidad completa desde el origen de cada transacción hasta su reflejo financiero y tributario. Selecciona un módulo en el diagrama o en la lista.</p>
+      </div>
+
+      <div class="eco-diagram-wrap reveal">
+        <div class="eco-diagram-head">
+          <strong style="font-size: 0.96rem;">Mapa Interactivo de Integración Modular (Dolibarr ERP + Módulos a Medida)</strong>
+          <span>Haz clic en cualquier módulo para inspeccionarlo</span>
+        </div>
+        <svg class="eco-svg" viewBox="0 0 920 230" fill="none" id="ecoDiagramSvg">
+          <!-- Flow Lines -->
+          <path class="eco-flow-line" d="M210 55 H360" stroke="#60a5fa" stroke-width="2"/>
+          <path class="eco-flow-line" d="M210 175 H360" stroke="#34d399" stroke-width="2"/>
+          <path class="eco-flow-line" d="M560 55 H710" stroke="#fbbf24" stroke-width="2"/>
+          <path class="eco-flow-line" d="M560 175 H710" stroke="#34d399" stroke-width="2"/>
+          <path class="eco-flow-line" d="M460 88 V142" stroke="#93c5fd" stroke-width="2"/>
+          <path class="eco-flow-line" d="M115 88 V142" stroke="#64748b" stroke-width="1.5"/>
+          <path class="eco-flow-line" d="M805 88 V142" stroke="#64748b" stroke-width="1.5"/>
+
+          <!-- Module A -->
+          <g class="eco-node" data-mod="A">
+            <rect class="node-box" x="20" y="22" width="190" height="66" rx="12" fill="#132247" stroke="#3b82f6" stroke-width="1.6"/>
+            <text x="36" y="47" fill="#93c5fd" font-size="11" font-weight="800" font-family="sans-serif">MÓDULO A</text>
+            <text x="36" y="66" fill="#ffffff" font-size="13" font-weight="700" font-family="sans-serif">Ingresos y CxC</text>
+          </g>
+
+          <!-- Module C -->
+          <g class="eco-node" data-mod="C">
+            <rect class="node-box" x="20" y="142" width="190" height="66" rx="12" fill="#132247" stroke="#3b82f6" stroke-width="1.6"/>
+            <text x="36" y="167" fill="#93c5fd" font-size="11" font-weight="800" font-family="sans-serif">MÓDULO C</text>
+            <text x="36" y="186" fill="#ffffff" font-size="13" font-weight="700" font-family="sans-serif">Compras, CxP y Gastos</text>
+          </g>
+
+          <!-- Module B -->
+          <g class="eco-node" data-mod="B">
+            <rect class="node-box" x="360" y="22" width="200" height="66" rx="12" fill="#132247" stroke="#10b981" stroke-width="1.6"/>
+            <text x="376" y="47" fill="#6ee7b7" font-size="11" font-weight="800" font-family="sans-serif">MÓDULO B</text>
+            <text x="376" y="66" fill="#ffffff" font-size="13" font-weight="700" font-family="sans-serif">Tesorería y Bancos</text>
+          </g>
+
+          <!-- Module E (Core Hub) -->
+          <g class="eco-node" data-mod="E">
+            <rect class="node-box" x="360" y="142" width="200" height="66" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+            <text x="376" y="167" fill="#6ee7b7" font-size="11" font-weight="800" font-family="sans-serif">MÓDULO E · TEMPRANA</text>
+            <text x="376" y="186" fill="#ffffff" font-size="13" font-weight="700" font-family="sans-serif">Gestión Financiera</text>
+          </g>
+
+          <!-- Module D -->
+          <g class="eco-node" data-mod="D">
+            <rect class="node-box" x="710" y="22" width="190" height="66" rx="12" fill="#132247" stroke="#3b82f6" stroke-width="1.6"/>
+            <text x="726" y="47" fill="#93c5fd" font-size="11" font-weight="800" font-family="sans-serif">MÓDULO D</text>
+            <text x="726" y="66" fill="#ffffff" font-size="13" font-weight="700" font-family="sans-serif">Inventarios y Almacén</text>
+          </g>
+
+          <!-- Module F -->
+          <g class="eco-node" data-mod="F">
+            <rect class="node-box" x="710" y="142" width="190" height="66" rx="12" fill="#451a03" stroke="#f59e0b" stroke-width="2"/>
+            <text x="726" y="167" fill="#fcd34d" font-size="11" font-weight="800" font-family="sans-serif">MÓDULO F · ESPECIAL</text>
+            <text x="726" y="186" fill="#ffffff" font-size="13" font-weight="700" font-family="sans-serif">Fiscal e Importación</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="filter-bar reveal" id="moduleFilterBar">
+        <button class="filter-btn active" data-filter="all">Todos (6)</button>
+        <button class="filter-btn" data-filter="operativo">Operación y Almacén (A, C, D)</button>
+        <button class="filter-btn" data-filter="financiero">Tesorería y Finanzas (B, E)</button>
+        <button class="filter-btn" data-filter="fiscal">Fiscal e Importaciones (F)</button>
+      </div>
+
+      <div class="modules-layout reveal">
+        <div class="module-tabs" id="moduleTabs">
+          <!-- Populated by JS -->
+        </div>
+        <div class="module-detail-card" id="moduleDetailCard">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Flujo Transaccional Vivo -->
+  <section id="flujo" class="slide-unit" data-slide-title="Simulador de Flujo Transaccional">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">3. Integración en Tiempo Real</span>
+        <h2>Flujo Transaccional e Integración de Datos</h2>
+        <p>Para eliminar la doble digitación y asegurar la integridad contable, cada evento operativo dispara automáticamente sus efectos financieros, logísticos y fiscales. Simula cada evento:</p>
+      </div>
+
+      <div class="flow-controls reveal">
+        <div class="event-selector" id="eventSelector">
+          <!-- Populated by JS -->
+        </div>
+        <button class="btn-ghost" id="toggleMatrixBtn">Ver tabla comparativa completa</button>
+      </div>
+
+      <div class="flow-stage reveal" id="flowStage">
+        <div class="flow-diagram" id="flowDiagram">
+          <!-- Populated by JS -->
+        </div>
+        <div class="touched-modules" id="touchedModules">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="flow-matrix-wrap" id="flowMatrixWrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th>Evento Origen</th>
+              <th>Impacto Operativo y Logístico</th>
+              <th>Impacto Financiero, Bancario y Fiscal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Registrar Venta</strong></td>
+              <td>• Descuenta existencias en Inventario (Módulo D)<br>• Actualiza Cuentas por Cobrar (Módulo A)</td>
+              <td>• Registra ingreso en Tesorería y Conciliación (Módulos B y E)<br>• Alimenta Libro de Ventas y papeles de trabajo (Módulo F)<br>• Actualiza Estado de Resultados y reserva de IVA/ISLR (Módulo E)</td>
+            </tr>
+            <tr>
+              <td><strong>2. Registrar Compra Nacional / Gasto</strong></td>
+              <td>• Ingresa mercancía a Inventario o imputa centro de costo (Módulos C y D)<br>• Actualiza Cuentas por Pagar (Módulo C)</td>
+              <td>• Registra egreso en Tesorería y Conciliación (Módulos B y E)<br>• Alimenta Libro de Compras y papeles de trabajo (Módulo F)<br>• Recalcula rentabilidad y saldos con actualización cambiaria (Módulo E)</td>
+            </tr>
+            <tr>
+              <td><strong>3. Registrar Expediente de Importación</strong></td>
+              <td>• Consolida costos FOB, fletes, seguro y nacionalización (Módulo F)<br>• Ejecuta prorrateo e ingresa mercancía al costo real en Inventario (Módulo D)</td>
+              <td>• Registra pagos internacionales/aduanales en Tesorería (Módulo B)<br>• Incorpora planillas de importación a Libros Fiscales y papeles de trabajo (Módulo F)<br>• Actualiza estructura de costos y márgenes (Módulo E)</td>
+            </tr>
+            <tr>
+              <td><strong>4. Cierre Periódico y Fiscal</strong></td>
+              <td>• Valida integridad de movimientos de almacén y soportes digitales</td>
+              <td>• Emite Estado de Resultados y reporte de rentabilidad (Módulo E)<br>• Consolida reservas de IVA/ISLR reexpresadas (Módulo E)<br>• Entrega Libros Fiscales y papeles de trabajo para declaración (Módulo F)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Estructura Organizacional y Formalización -->
+  <section id="organizacion" class="slide-unit" data-slide-title="Estructura Organizacional y Gobernanza">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">4. Estructura y Gobernanza</span>
+        <h2>Reestructuración Organizacional y Formalización Corporativa</h2>
+        <p>El éxito del ERP requiere una estructura humana alineada. Se plantea la conformación de tres departamentos clave, la reestructuración integral del personal y la formalización documental de normas, procesos y contratos.</p>
+      </div>
+
+      <!-- Interactive Org Chart -->
+      <div class="orgchart-wrap reveal">
+        <div class="orgchart-head">
+          <h3>Organigrama Funcional Propuesto (Interactivo)</h3>
+          <span>Haz clic en un área para ver su rol, control y módulos ERP asignados</span>
+        </div>
+        <svg class="org-svg" viewBox="0 0 900 245" fill="none" id="orgChartSvg">
+          <!-- Connector lines -->
+          <path d="M450 56 V88" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M155 88 H745" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M155 88 V112" stroke="#d97706" stroke-width="2"/>
+          <path d="M450 88 V112" stroke="#2563eb" stroke-width="2"/>
+          <path d="M745 88 V112" stroke="#059669" stroke-width="2"/>
+
+          <!-- Top: Direccion -->
+          <g class="org-node active" data-org="dir">
+            <rect class="org-box" x="330" y="10" width="240" height="46" rx="10" fill="#0f1b38" stroke="#2563eb" stroke-width="2"/>
+            <text x="450" y="31" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="700" font-family="sans-serif">GOBIERNO CORPORATIVO</text>
+            <text x="450" y="46" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="sans-serif">Dirección General</text>
+          </g>
+
+          <!-- Dept 1: Contabilidad -->
+          <g class="org-node" data-org="contabilidad">
+            <rect class="org-box" x="35" y="112" width="240" height="112" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+            <text x="155" y="135" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="800" font-family="sans-serif">DPTO. CONTABILIDAD INTERNA</text>
+            <text x="155" y="156" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800" font-family="sans-serif">Contador Interno</text>
+            <rect x="65" y="170" width="180" height="36" rx="7" fill="#ffffff" stroke="#fde68a" stroke-width="1"/>
+            <text x="155" y="186" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600" font-family="sans-serif">Gestión Fiscal y Tributaria</text>
+            <text x="155" y="199" text-anchor="middle" fill="#b45309" font-size="10" font-weight="700" font-family="sans-serif">Módulos E &amp; F</text>
+          </g>
+
+          <!-- Dept 2: Ventas -->
+          <g class="org-node" data-org="ventas">
+            <rect class="org-box" x="330" y="112" width="240" height="112" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="450" y="135" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="800" font-family="sans-serif">DPTO. VENTAS Y COBRANZAS</text>
+            <text x="450" y="156" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800" font-family="sans-serif">Jefe de Ventas + Vendedores</text>
+            <rect x="360" y="170" width="180" height="36" rx="7" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+            <text x="450" y="186" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600" font-family="sans-serif">Políticas y Expansión Comercial</text>
+            <text x="450" y="199" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="700" font-family="sans-serif">Módulo A (CxC)</text>
+          </g>
+
+          <!-- Dept 3: Inventarios -->
+          <g class="org-node" data-org="inventarios">
+            <rect class="org-box" x="625" y="112" width="240" height="112" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+            <text x="745" y="135" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="800" font-family="sans-serif">DPTO. INVENTARIOS Y SEGURIDAD</text>
+            <text x="745" y="156" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800" font-family="sans-serif">Jefe de Almacén + Vigilante</text>
+            <rect x="655" y="170" width="180" height="36" rx="7" fill="#ffffff" stroke="#a7f3d0" stroke-width="1"/>
+            <text x="745" y="186" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600" font-family="sans-serif">Control Áreas Restringidas</text>
+            <text x="745" y="199" text-anchor="middle" fill="#047857" font-size="10" font-weight="700" font-family="sans-serif">Módulo D (Kardex)</text>
+          </g>
+        </svg>
+        <div class="org-info-strip" id="orgInfoStrip">
+          <strong>Dirección General:</strong> Visibilidad ejecutiva en tiempo real (P&amp;L, flujo de caja, reservas fiscales y aprobación de políticas corporativas).
+        </div>
+      </div>
+
+      <div class="dept-grid reveal">
+        <article class="dept-card fiscal">
+          <div class="dept-head">
+            <h3>Departamento de Contabilidad Interna</h3>
+            <span class="dept-badge amber">Fiscal y Tributario</span>
+          </div>
+          <div class="dept-roles">
+            <span class="role-tag">Cargo clave: Contador Interno</span>
+          </div>
+          <ul class="dept-list">
+            <li>Gestión integral de toda la materia contable, fiscal y tributaria dentro de la organización.</li>
+            <li>Control y validación de Libros Fiscales (Compras, Ventas y Retenciones) y papeles de trabajo desde el Módulo F.</li>
+            <li>Supervisión de declaraciones periódicas (IVA, Retenciones IVA/ISLR, IGTF, ISLR y tributos municipales) y conciliación con reservas del Módulo E.</li>
+          </ul>
+        </article>
+
+        <article class="dept-card sales">
+          <div class="dept-head">
+            <h3>Departamento de Ventas y Cobranzas</h3>
+            <span class="dept-badge blue">Comercial y Expansión</span>
+          </div>
+          <div class="dept-roles">
+            <span class="role-tag">Cargo clave: Jefe de Ventas</span>
+            <span class="role-tag">Fuerza de Vendedores</span>
+          </div>
+          <ul class="dept-list">
+            <li>Definición y ejecución de políticas de ventas claras (precios, descuentos, límites de crédito y condiciones comerciales).</li>
+            <li>Plan estructurado de expansión de cartera de clientes e incorporación y seguimiento de vendedores.</li>
+            <li>Gestión activa de cobranzas y cruce de cuentas en tiempo real integrado al Módulo A (CxC).</li>
+          </ul>
+        </article>
+
+        <article class="dept-card inventory">
+          <div class="dept-head">
+            <h3>Departamento de Inventarios y Seguridad</h3>
+            <span class="dept-badge green">Almacén y Control</span>
+          </div>
+          <div class="dept-roles">
+            <span class="role-tag">Jefe de Almacén</span>
+            <span class="role-tag">Vigilante (Áreas Restringidas)</span>
+          </div>
+          <ul class="dept-list">
+            <li>Administración de recepciones nacionales e importaciones, despachos, traslados y conteos cíclicos en el Módulo D.</li>
+            <li>Control físico estricto de acceso a áreas restringidas mediante personal de vigilancia dedicado.</li>
+            <li>Resguardo patrimonial de la mercancía y trazabilidad exacta entre el inventario físico y el sistema.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="gov-box reveal">
+        <div class="gov-header">
+          <h3>Pilares de Reestructuración y Formalización</h3>
+          <div class="gov-tabs" id="govTabs">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div class="gov-panel" id="govPanel">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Plan de Implementación por Fases -->
+  <section id="fases" class="phases-section slide-unit" data-slide-title="Plan de Implementación por Fases">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">5. Hoja de Ruta</span>
+        <h2>Plan de Implementación por Fases</h2>
+        <p>Para garantizar una transición ordenada, minimizar riesgos operativos y entregar valor tangible desde el primer día, la implementación se estructurará en cuatro (4) fases secuenciales.</p>
+      </div>
+
+      <div class="stepper-track reveal" id="stepperTrack">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="phase-detail reveal" id="phaseDetail">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Arquitectura Tecnológica -->
+  <section id="arquitectura" class="slide-unit" data-slide-title="Arquitectura Tecnológica y RBAC">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">6. Plataforma y Seguridad</span>
+        <h2>Arquitectura Tecnológica y Especificaciones (Dolibarr ERP)</h2>
+        <p>El desarrollo se ejecutará directamente sobre el ecosistema Dolibarr ERP &amp; CRM, aprovechando su robustez empresarial mediante arquitectura de módulos a medida.</p>
+      </div>
+
+      <div class="tech-grid reveal">
+        <article class="tech-card">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Desarrollo Modular Desacoplado
+          </h3>
+          <p>Los módulos de Gestión Financiera y Gestor Fiscal/Importaciones se construyen siguiendo los estándares nativos de Dolibarr (arquitectura PHP orientada a objetos y triggers transaccionales), garantizando estabilidad y compatibilidad con futuras actualizaciones del núcleo.</p>
+        </article>
+
+        <article class="tech-card">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            Base de Datos Relacional Transaccional
+          </h3>
+          <p>Uso de motor relacional (MariaDB / MySQL / PostgreSQL) que asegura integridad referencial estricta entre facturas, expedientes aduanales, movimientos de inventario, tasas cambiarias y registros fiscales.</p>
+        </article>
+
+        <article class="tech-card">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            Gestión Documental Integrada (GED)
+          </h3>
+          <p>Almacenamiento estructurado de soportes digitales (facturas, DUA, comprobantes bancarios, recibos) vinculados directamente al registro correspondiente para consultas rápidas y auditorías sin degradar el rendimiento de la base de datos.</p>
+        </article>
+
+        <article class="tech-card">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Auditoría Inmutable (Logs del Sistema)
+          </h3>
+          <p>Trazabilidad completa de quién creó, modificó o anuló cada documento o parámetro, registrando usuario, fecha y hora exacta.</p>
+        </article>
+
+        <article class="tech-card">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Seguridad y Control de Acceso Granular (RBAC)
+          </h3>
+          <p>Esquema de permisos parametrizables por perfil operativo acompañado de políticas de respaldo automatizado.</p>
+        </article>
+      </div>
+
+      <div class="rbac-bar reveal">
+        <strong>Perfiles Operativos RBAC:</strong>
+        <span class="rbac-pill">Dirección General</span>
+        <span class="rbac-pill">Gerencia Financiera</span>
+        <span class="rbac-pill">Contador Interno (Fiscal / Tributario)</span>
+        <span class="rbac-pill">Jefe de Ventas y Cobranzas</span>
+        <span class="rbac-pill">Compras / Importaciones</span>
+        <span class="rbac-pill">Jefe de Almacén</span>
+        <span class="rbac-pill">Vigilante / Control de Acceso</span>
+        <span class="rbac-pill">Auditoría</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Consideraciones Finales -->
+  <section id="cierre" class="slide-unit" data-slide-title="Consideraciones Finales y Firmas">
+    <div class="container">
+      <div class="closing-card reveal">
+        <span class="section-tag" style="background: rgba(255,255,255,0.14); color: #93c5fd;">7. Consideraciones Finales</span>
+        <h2>Línea Base y Siguiente Paso</h2>
+        <p>
+          Lo antes expuesto constituye la línea base funcional y técnica del proyecto, pudiendo ser ajustado, ampliado o perfeccionado de común acuerdo conforme a los requerimientos específicos de <strong class="dyn-client">MotoCentro Los Llanos C.A.</strong> y los hallazgos derivados del levantamiento detallado en sitio junto al equipo administrativo y contable.
+        </p>
+
+        <div class="signatures">
+          <div class="sig-box">
+            <div style="font-size: 0.85rem; color: #94a3b8;">Atentamente;</div>
+            <div class="sig-line"></div>
+            <div class="sig-name" id="sigAccountant">Lic. Bertha Peña Peña</div>
+            <div class="sig-role">Consultoría Administrativa, Financiera y Tributaria</div>
+          </div>
+          <div class="sig-box">
+            <div style="font-size: 0.85rem; color: #94a3b8;">Atentamente;</div>
+            <div class="sig-line"></div>
+            <div class="sig-name" id="sigTech">Edgar Bustamante</div>
+            <div class="sig-role">Arquitectura de Sistemas y Desarrollo Dolibarr ERP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Propuesta Técnica y Comercial — Plataforma ERP Dolibarr &amp; Módulos a Medida · Presentación Interactiva
+  </footer>
+
+  <!-- Presentation Slide HUD -->
+  <div class="slide-hud" id="slideHud" aria-label="Controles de presentación">
+    <button class="hud-btn" id="prevSlideBtn">← Anterior</button>
+    <div class="hud-dots" id="hudDots"></div>
+    <span class="hud-counter" id="hudCounter">1 / 8</span>
+    <button class="hud-btn" id="nextSlideBtn">Siguiente →</button>
+    <button class="hud-btn exit" id="exitSlideBtn">Salir (Esc)</button>
+  </div>
+
+  <!-- Modal: Personalizar Propuesta -->
+  <div class="modal-backdrop" id="customModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">Personalizar datos de la propuesta</h3>
+        <button class="modal-close" id="closeCustomModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="inClient">Nombre de la Empresa Cliente</label>
+          <input type="text" id="inClient" placeholder="Ej. MC Los Llanos, C.A." />
+        </div>
+        <div class="form-group">
+          <label for="inCity">Ciudad</label>
+          <input type="text" id="inCity" placeholder="Ej. Barquisimeto" />
+        </div>
+        <div class="form-group">
+          <label for="inDate">Fecha</label>
+          <input type="text" id="inDate" placeholder="Ej. Diciembre 2026" />
+        </div>
+        <div class="form-group">
+          <label for="inAccountant">Consultor Contable y Fiscal</label>
+          <input type="text" id="inAccountant" placeholder="Nombre completo" />
+        </div>
+        <div class="form-group">
+          <label for="inTech">Consultor Tecnológico / ERP</label>
+          <input type="text" id="inTech" placeholder="Nombre completo" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="resetCustomBtn">Restaurar</button>
+        <button class="btn-primary-sm" id="saveCustomBtn">Aplicar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // --- Data: 6 Módulos ---
+      const modulesData = [
+        {
+          id: "A",
+          code: "Módulo A",
+          title: "Ingresos y Cuentas por Cobrar (CxC)",
+          category: "operativo",
+          badge: null,
+          features: [
+            {
+              title: "Gestión de Facturación",
+              desc: "Registro de facturas emitidas con soporte para número de control, moneda de operación, tasa de cambio referencial y retenciones de IVA e ISLR."
+            },
+            {
+              title: "Repositorio Digital de Soportes",
+              desc: "Carga obligatoria de comprobantes (PDF, XML, capturas de transferencias o recibos) vinculados directamente a cada operación."
+            },
+            {
+              title: "Cruce de Cuentas y Cobranzas",
+              desc: "Conciliación automática y manual entre facturas emitidas y abonos recibidos, soportando pagos parciales, notas de crédito, cálculo de saldos pendientes y reportes de antigüedad de saldos."
+            }
+          ]
+        },
+        {
+          id: "B",
+          code: "Módulo B",
+          title: "Tesorería y Control Bancario",
+          category: "financiero",
+          badge: null,
+          features: [
+            {
+              title: "Gestión Multicuenta y Multimoneda",
+              desc: "Administración centralizada de cuentas bancarias nacionales, cuentas en divisas y cajas operativas."
+            },
+            {
+              title: "Importación de Estados de Cuenta",
+              desc: "Carga masiva de movimientos bancarios mediante plantillas estándar (Excel/CSV)."
+            },
+            {
+              title: "Control de Flujos y Partidas",
+              desc: "Identificación oportuna de partidas en tránsito, comisiones bancarias no registradas y diferencias cambiarias derivadas de cobros y pagos."
+            }
+          ]
+        },
+        {
+          id: "C",
+          code: "Módulo C",
+          title: "Compras Nacionales, Cuentas por Pagar (CxP) y Gastos",
+          category: "operativo",
+          badge: null,
+          features: [
+            {
+              title: "Proveedores y Abastecimiento Local",
+              desc: "Registro de órdenes de compra, facturas de proveedores, control de retenciones emitidas y programación de pagos."
+            },
+            {
+              title: "Gastos Operativos",
+              desc: "Clasificación estructurada por centros de costo (administración, ventas, operaciones, logística) y categorías (servicios, alquileres, mantenimiento) con adjunto obligatorio del soporte fiscal o recibo."
+            }
+          ]
+        },
+        {
+          id: "D",
+          code: "Módulo D",
+          title: "Control de Inventarios y Almacén",
+          category: "operativo",
+          badge: null,
+          features: [
+            {
+              title: "Maestro de Productos",
+              desc: "Ficha técnica con código SKU, descripción, unidad de medida, alertas de stock mínimo y valuación por costo promedio ponderado (alimentado tanto por compras locales como por el prorrateo de importaciones)."
+            },
+            {
+              title: "Trazabilidad de Movimientos",
+              desc: "Control detallado de flujos físicos y valorados de mercancía:",
+              sublist: [
+                "Entradas: Recepción de mercancía nacional e importada, devoluciones de clientes y ajustes positivos.",
+                "Salidas: Despacho por ventas, consumo interno, mermas/daños y devoluciones a proveedores.",
+                "Traslados: Movimientos internos controlados entre almacenes o sucursales."
+              ]
+            }
+          ]
+        },
+        {
+          id: "E",
+          code: "Módulo E",
+          title: "Gestión Financiera Avanzada",
+          category: "financiero",
+          badge: { text: "EN DESARROLLO – ENTREGA TEMPRANA", type: "early" },
+          features: [
+            {
+              title: "Motor de Conciliación Bancaria",
+              desc: "Cruce sistemático entre los registros internos de tesorería y los extractos bancarios."
+            },
+            {
+              title: "Análisis de Rentabilidad",
+              desc: "Medición de márgenes brutos y netos por línea de producto, sucursal y unidad de negocio."
+            },
+            {
+              title: "Estado de Resultados (P&L)",
+              desc: "Generación dinámica del Estado de Resultados en tiempo real para el monitoreo continuo del desempeño económico."
+            },
+            {
+              title: "Gestión de Reservas de Impuestos (IVA e ISLR)",
+              desc: "Cálculo y apartado preventivo automático de las provisiones tributarias generadas por la operación, evitando descapitalización al momento del pago."
+            },
+            {
+              title: "Actualización Cambiaria Integral",
+              desc: "Reexpresión y seguimiento continuo de saldos, reservas y resultados bajo las tasas de cambio oficiales/referenciales correspondientes."
+            }
+          ]
+        },
+        {
+          id: "F",
+          code: "Módulo F",
+          title: "Gestor Fiscal y Expedientes de Importación",
+          category: "fiscal",
+          badge: { text: "MÓDULO ESPECIALIZADO", type: "spec" },
+          features: [
+            {
+              title: "Gestión Integral de Expedientes de Importación",
+              desc: "Apertura y seguimiento de cada carpeta de importación desde origen hasta su nacionalización, consolidando valor FOB, flete internacional, seguro, aranceles, tasas aduaneras, honorarios de agente aduanal y fletes internos."
+            },
+            {
+              title: "Prorrateo Automático de Costos",
+              desc: "Distribución proporcional de todos los costos y gastos del expediente entre los artículos importados para determinar el costo unitario real puesto en almacén e impactar automáticamente la valuación del inventario (Módulo D)."
+            },
+            {
+              title: "Libros Fiscales Completos",
+              desc: "Generación y actualización automatizada de la totalidad de los Libros Fiscales exigidos por la normativa tributaria vigente (Libro de Compras, Libro de Ventas y libros auxiliares de retenciones)."
+            },
+            {
+              title: "Papeles de Trabajo para Declaraciones Impositivas",
+              desc: "Estructuración, validación y exportación de papeles de trabajo detallados y auditables para respaldar las declaraciones periódicas de IVA, Retenciones (IVA e ISLR), IGTF, ISLR anual y tributos municipales."
+            }
+          ]
+        }
+      ];
+
+      // --- Data: Flujo Transaccional ---
+      const flowEvents = [
+        {
+          id: 1,
+          label: "1. Registrar Venta",
+          originDesc: "Emisión de factura de venta y registro de cobro o crédito en el sistema.",
+          ops: [
+            "Descuenta existencias en Inventario (Módulo D)",
+            "Actualiza Cuentas por Cobrar (Módulo A)"
+          ],
+          fin: [
+            "Registra ingreso en Tesorería y Conciliación (Módulos B y E)",
+            "Alimenta Libro de Ventas y papeles de trabajo (Módulo F)",
+            "Actualiza Estado de Resultados y reserva de IVA/ISLR (Módulo E)"
+          ],
+          touched: ["A", "B", "D", "E", "F"]
+        },
+        {
+          id: 2,
+          label: "2. Registrar Compra Nacional / Gasto",
+          originDesc: "Carga de factura de proveedor nacional o gasto operativo con soporte digital.",
+          ops: [
+            "Ingresa mercancía a Inventario o imputa centro de costo (Módulos C y D)",
+            "Actualiza Cuentas por Pagar (Módulo C)"
+          ],
+          fin: [
+            "Registra egreso en Tesorería y Conciliación (Módulos B y E)",
+            "Alimenta Libro de Compras y papeles de trabajo (Módulo F)",
+            "Recalcula rentabilidad y saldos con actualización cambiaria (Módulo E)"
+          ],
+          touched: ["B", "C", "D", "E", "F"]
+        },
+        {
+          id: 3,
+          label: "3. Registrar Expediente de Importación",
+          originDesc: "Consolidación de carpeta de importación y costos desde origen hasta almacén.",
+          ops: [
+            "Consolida costos FOB, fletes, seguro y nacionalización (Módulo F)",
+            "Ejecuta prorrateo e ingresa mercancía al costo real en Inventario (Módulo D)"
+          ],
+          fin: [
+            "Registra pagos internacionales/aduanales en Tesorería (Módulo B)",
+            "Incorpora planillas de importación a Libros Fiscales y papeles de trabajo (Módulo F)",
+            "Actualiza estructura de costos y márgenes (Módulo E)"
+          ],
+          touched: ["B", "D", "E", "F"]
+        },
+        {
+          id: 4,
+          label: "4. Cierre Periódico y Fiscal",
+          originDesc: "Auditoría de soportes, consolidación financiera y emisión de obligaciones tributarias.",
+          ops: [
+            "Valida integridad de movimientos de almacén y soportes digitales"
+          ],
+          fin: [
+            "Emite Estado de Resultados y reporte de rentabilidad (Módulo E)",
+            "Consolida reservas de IVA/ISLR reexpresadas (Módulo E)",
+            "Entrega Libros Fiscales y papeles de trabajo para declaración (Módulo F)"
+          ],
+          touched: ["D", "E", "F"]
+        }
+      ];
+
+      // --- Data: Fases ---
+      const phasesData = [
+        {
+          num: "Fase 1",
+          tag: "Entrega Temprana",
+          title: "Núcleo ERP, Tesorería y Gestión Financiera",
+          scope: "Instalación y configuración base de Dolibarr ERP, roles/permisos, bancos, gastos y despliegue inmediato del Módulo de Gestión Financiera (en desarrollo) al asumir la fase.",
+          deliverable: "Operatividad inmediata de conciliaciones bancarias, análisis de rentabilidad, Estado de Resultados, reservas de IVA/ISLR y actualización cambiaria."
+        },
+        {
+          num: "Fase 2",
+          tag: "Comercial",
+          title: "Gestión Comercial, CxC y CxP",
+          scope: "Configuración de facturación, repositorio digital de soportes, cruce automático de cuentas por cobrar, maestro de proveedores, compras locales y cuentas por pagar.",
+          deliverable: "Control total de ingresos, egresos, antigüedad de saldos y trazabilidad documental de operaciones."
+        },
+        {
+          num: "Fase 3",
+          tag: "Logística",
+          title: "Inventarios y Expedientes de Importación",
+          scope: "Parametrización del catálogo SKU (costo promedio ponderado), movimientos entre almacenes y puesta en marcha del módulo de expedientes de importación con prorrateo de costos.",
+          deliverable: "Kardex valorado con costos reales de nacionalización y control exacto de existencias y márgenes."
+        },
+        {
+          num: "Fase 4",
+          tag: "Cierre Tributario",
+          title: "Gestor Fiscal y Cierre Gerencial",
+          scope: "Automatización integral de todos los Libros Fiscales, generación de papeles de trabajo para declaraciones impositivas y auditoría general del sistema.",
+          deliverable: "Cumplimiento tributario sistematizado y cierre administrativo-financiero consolidado."
+        }
+      ];
+
+      // --- Render Modules Explorer ---
+      const moduleTabsEl = document.getElementById("moduleTabs");
+      const moduleDetailEl = document.getElementById("moduleDetailCard");
+      let activeModuleId = "A";
+      let activeFilter = "all";
+
+      function renderModuleTabs() {
+        moduleTabsEl.innerHTML = modulesData.map(m => {
+          const isHidden = activeFilter !== "all" && m.category !== activeFilter;
+          const isActive = m.id === activeModuleId;
+          const badgeHtml = m.badge
+            ? `<span class="mt-tag ${m.badge.type === 'early' ? 'tag-early' : 'tag-spec'}">${m.badge.type === 'early' ? 'Entrega Temprana' : 'Especializado'}</span>`
+            : "";
+          return `
+            <button class="module-tab ${isActive ? 'active' : ''} ${isHidden ? 'hidden' : ''}" data-id="${m.id}">
+              <div class="mt-left">
+                <span class="mt-code">${m.id}</span>
+                <span class="mt-title">${m.title}</span>
+              </div>
+              ${badgeHtml}
+            </button>
+          `;
+        }).join("");
+
+        document.querySelectorAll("#ecoDiagramSvg .eco-node").forEach(node => {
+          node.classList.toggle("active", node.dataset.mod === activeModuleId);
+        });
+
+        moduleTabsEl.querySelectorAll(".module-tab").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeModuleId = btn.dataset.id;
+            renderModuleTabs();
+            renderModuleDetail();
+          });
+        });
+      }
+
+      document.querySelectorAll("#ecoDiagramSvg .eco-node").forEach(node => {
+        node.addEventListener("click", () => {
+          activeFilter = "all";
+          document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+          activeModuleId = node.dataset.mod;
+          renderModuleTabs();
+          renderModuleDetail();
+        });
+      });
+
+      function renderModuleDetail() {
+        const m = modulesData.find(x => x.id === activeModuleId);
+        if (!m) return;
+        const badgeHtml = m.badge
+          ? `<span class="md-pill ${m.badge.type === 'early' ? 'tag-early' : 'tag-spec'}">${m.badge.text}</span>`
+          : `<span class="md-pill" style="background: var(--primary-soft); color: var(--primary);">${m.code}</span>`;
+
+        const featuresHtml = m.features.map(f => `
+          <div class="md-feature">
+            <span class="md-check">✓</span>
+            <div>
+              <strong>${f.title}</strong>
+              <p>${f.desc}</p>
+              ${f.sublist ? `<ul class="md-sublist">${f.sublist.map(s => `<li>${s}</li>`).join("")}</ul>` : ""}
+            </div>
+          </div>
+        `).join("");
+
+        moduleDetailEl.innerHTML = `
+          <div class="md-header">
+            <h3>${m.code}: ${m.title}</h3>
+            ${badgeHtml}
+          </div>
+          <div class="md-features">${featuresHtml}</div>
+        `;
+      }
+
+      document.getElementById("moduleFilterBar").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const visibleModules = modulesData.filter(m => activeFilter === "all" || m.category === activeFilter);
+        if (!visibleModules.some(m => m.id === activeModuleId) && visibleModules.length) {
+          activeModuleId = visibleModules[0].id;
+        }
+        renderModuleTabs();
+        renderModuleDetail();
+      });
+
+      // --- Render Flow Simulator ---
+      const eventSelectorEl = document.getElementById("eventSelector");
+      const flowDiagramEl = document.getElementById("flowDiagram");
+      const touchedModulesEl = document.getElementById("touchedModules");
+      let activeEventId = 1;
+
+      function renderFlow() {
+        eventSelectorEl.innerHTML = flowEvents.map(ev => `
+          <button class="event-btn ${ev.id === activeEventId ? 'active' : ''}" data-ev="${ev.id}">
+            ${ev.label}
+          </button>
+        `).join("");
+
+        eventSelectorEl.querySelectorAll(".event-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeEventId = Number(btn.dataset.ev);
+            renderFlow();
+          });
+        });
+
+        const ev = flowEvents.find(x => x.id === activeEventId);
+        flowDiagramEl.innerHTML = `
+          <div class="flow-node origin">
+            <span class="flow-node-label">Evento Origen</span>
+            <h4>${ev.label}</h4>
+            <p style="font-size:0.9rem; color:#cbd5e1;">${ev.originDesc}</p>
+          </div>
+          <div class="flow-arrow">➔</div>
+          <div class="flow-node ops">
+            <span class="flow-node-label">Impacto Operativo y Logístico</span>
+            <ul>${ev.ops.map(i => `<li>${i}</li>`).join("")}</ul>
+          </div>
+          <div class="flow-arrow">➔</div>
+          <div class="flow-node fin">
+            <span class="flow-node-label">Impacto Financiero, Bancario y Fiscal</span>
+            <ul>${ev.fin.map(i => `<li>${i}</li>`).join("")}</ul>
+          </div>
+        `;
+
+        const allMods = [
+          { id: "A", name: "Mód. A (CxC)" },
+          { id: "B", name: "Mód. B (Tesorería)" },
+          { id: "C", name: "Mód. C (CxP/Gastos)" },
+          { id: "D", name: "Mód. D (Inventario)" },
+          { id: "E", name: "Mód. E (Financiera)" },
+          { id: "F", name: "Mód. F (Fiscal/Imp.)" }
+        ];
+
+        touchedModulesEl.innerHTML = `<span class="touched-label">Módulos impactados automáticamente:</span>` +
+          allMods.map(m => `<span class="mod-chip ${ev.touched.includes(m.id) ? 'lit' : ''}">${m.name}</span>`).join("");
+      }
+
+      document.getElementById("toggleMatrixBtn").addEventListener("click", function () {
+        const wrap = document.getElementById("flowMatrixWrap");
+        wrap.classList.toggle("visible");
+        this.textContent = wrap.classList.contains("visible")
+          ? "Ocultar tabla comparativa"
+          : "Ver tabla comparativa completa";
+      });
+
+      // --- Render Phases ---
+      const stepperTrackEl = document.getElementById("stepperTrack");
+      const phaseDetailEl = document.getElementById("phaseDetail");
+      let activePhaseIdx = 0;
+
+      function renderPhases() {
+        stepperTrackEl.innerHTML = phasesData.map((p, idx) => `
+          <button class="step-btn ${idx === activePhaseIdx ? 'active' : ''}" data-idx="${idx}">
+            <div class="step-num">
+              <span>${p.num}</span>
+              <span>${p.tag}</span>
+            </div>
+            <h4>${p.title}</h4>
+          </button>
+        `).join("");
+
+        stepperTrackEl.querySelectorAll(".step-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activePhaseIdx = Number(btn.dataset.idx);
+            renderPhases();
+          });
+        });
+
+        const p = phasesData[activePhaseIdx];
+        phaseDetailEl.innerHTML = `
+          <div class="phase-box">
+            <div class="phase-box-label">Alcance Principal — ${p.num}</div>
+            <p style="color: var(--ink); font-size: 0.96rem;">${p.scope}</p>
+          </div>
+          <div class="phase-box deliverable">
+            <div class="phase-box-label">Entregable Clave</div>
+            <p style="color: var(--ink); font-size: 0.96rem;">${p.deliverable}</p>
+          </div>
+          <div class="phase-nav-footer">
+            <button class="btn-ghost" id="prevPhaseBtn" ${activePhaseIdx === 0 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>← Fase anterior</button>
+            <span style="font-size:0.84rem; color:var(--ink-light); font-weight:600;">${activePhaseIdx + 1} de ${phasesData.length}</span>
+            <button class="btn-primary-sm" id="nextPhaseBtn" ${activePhaseIdx === phasesData.length - 1 ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : ''}>Siguiente fase →</button>
+          </div>
+        `;
+
+        document.getElementById("prevPhaseBtn").addEventListener("click", () => {
+          if (activePhaseIdx > 0) { activePhaseIdx--; renderPhases(); }
+        });
+        document.getElementById("nextPhaseBtn").addEventListener("click", () => {
+          if (activePhaseIdx < phasesData.length - 1) { activePhaseIdx++; renderPhases(); }
+        });
+      }
+
+      // --- Scroll Progress & Active Nav ---
+      const scrollProgressEl = document.getElementById("scrollProgress");
+      const navbarEl = document.getElementById("navbar");
+      const navLinks = document.querySelectorAll("#navLinks a");
+      const sections = Array.from(document.querySelectorAll("section[id]"));
+
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        scrollProgressEl.style.width = pct + "%";
+        navbarEl.classList.toggle("scrolled", scrollTop > 12);
+
+        let currentId = "";
+        sections.forEach(sec => {
+          if (scrollTop >= sec.offsetTop - 130) currentId = sec.id;
+        });
+        navLinks.forEach(a => {
+          a.classList.toggle("active", a.getAttribute("href") === "#" + currentId);
+        });
+      }, { passive: true });
+
+      // --- Scroll Reveal ---
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+      // --- Personalization Modal ---
+      const defaults = {
+        client: "MotoCentro Los Llanos C.A.",
+        city: "[Ciudad]",
+        date: "[Fecha]",
+        accountant: "Lic. Bertha Peña Peña",
+        tech: "Edgar Bustamante"
+      };
+
+      function applyCustomData(data) {
+        document.querySelectorAll(".dyn-client").forEach(el => el.textContent = data.client || defaults.client);
+        document.querySelectorAll(".dyn-city").forEach(el => el.textContent = data.city || defaults.city);
+        document.querySelectorAll(".dyn-date").forEach(el => el.textContent = data.date || defaults.date);
+        document.getElementById("sigAccountant").textContent = data.accountant || defaults.accountant;
+        document.getElementById("sigTech").textContent = data.tech || defaults.tech;
+      }
+
+      const saved = localStorage.getItem("dolibarr_propuesta_meta");
+      if (saved) {
+        try { applyCustomData(JSON.parse(saved)); } catch (_) {}
+      }
+
+      const modal = document.getElementById("customModal");
+      document.getElementById("openCustomModal").addEventListener("click", () => {
+        const current = saved ? JSON.parse(localStorage.getItem("dolibarr_propuesta_meta") || "{}") : {};
+        document.getElementById("inClient").value = current.client || "";
+        document.getElementById("inCity").value = current.city || "";
+        document.getElementById("inDate").value = current.date || "";
+        document.getElementById("inAccountant").value = current.accountant || "";
+        document.getElementById("inTech").value = current.tech || "";
+        modal.classList.add("open");
+      });
+
+      document.getElementById("closeCustomModal").addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+      document.getElementById("saveCustomBtn").addEventListener("click", () => {
+        const data = {
+          client: document.getElementById("inClient").value.trim(),
+          city: document.getElementById("inCity").value.trim(),
+          date: document.getElementById("inDate").value.trim(),
+          accountant: document.getElementById("inAccountant").value.trim(),
+          tech: document.getElementById("inTech").value.trim()
+        };
+        localStorage.setItem("dolibarr_propuesta_meta", JSON.stringify(data));
+        applyCustomData(data);
+        modal.classList.remove("open");
+      });
+
+      document.getElementById("resetCustomBtn").addEventListener("click", () => {
+        localStorage.removeItem("dolibarr_propuesta_meta");
+        applyCustomData(defaults);
+        modal.classList.remove("open");
+      });
+
+      // --- Data: Gobernanza y Formalización ---
+      const govData = [
+        {
+          id: "reestructuracion",
+          tab: "1. Reestructuración de Personal",
+          title: "Reestructuración Integral del Personal",
+          desc: "Rediseño del organigrama funcional para alinear cada puesto de trabajo con los nuevos departamentos (Contabilidad Interna, Ventas y Cobranzas, Inventarios y Seguridad) y con los flujos del ERP Dolibarr.",
+          deliverables: [
+            "Organigrama jerárquico y funcional actualizado",
+            "Perfiles y descripciones de cargo (Contador, Jefe de Ventas, Vendedores, Jefe de Almacén, Vigilante)",
+            "Matriz de responsabilidades y segregación de funciones",
+            "Asignación de roles y permisos RBAC en Dolibarr"
+          ]
+        },
+        {
+          id: "normas",
+          tab: "2. Normas y Procedimientos",
+          title: "Formalización de Normas y Procedimientos",
+          desc: "Documentación clara y estandarizada de las reglas de actuación interna para eliminar criterios informales, reducir errores operativos y establecer controles auditables en cada área.",
+          deliverables: [
+            "Manual de Normas y Procedimientos por departamento",
+            "Protocolos de control de acceso físico a áreas restringidas",
+            "Reglas de autorización de gastos, compras y ajustes de inventario",
+            "Lineamientos de respaldo digital obligatorio (GED)"
+          ]
+        },
+        {
+          id: "procesos",
+          tab: "3. Procesos Operativos y Fiscales",
+          title: "Procesos Operativos, Fiscales y Tributarios",
+          desc: "Mapeo y formalización paso a paso tanto de la operación diaria (compras, importaciones, almacén, ventas y cobranzas) como del ciclo fiscal y tributario supervisado por el Contador Interno.",
+          deliverables: [
+            "Flujogramas de procesos operativos (Compras, Importación, Almacén, Ventas)",
+            "Calendario y flujo de procesos fiscales y tributarios (IVA, ISLR, Retenciones, IGTF)",
+            "Protocolo de cierre mensual financiero y tributario",
+            "Procedimiento de conciliación bancaria y control cambiario"
+          ]
+        },
+        {
+          id: "contratos",
+          tab: "4. Contratos y Políticas",
+          title: "Formalización de Contratos de Personal y Políticas Internas",
+          desc: "Regularización documental de la relación laboral y establecimiento de políticas corporativas claras que protejan a la empresa y brinden reglas transparentes a todo el equipo.",
+          deliverables: [
+            "Formalización de contratos de trabajo adaptados a cada cargo",
+            "Cláusulas de confidencialidad, resguardo de información y responsabilidad",
+            "Políticas comerciales de ventas, créditos, cobranzas y expansión de vendedores",
+            "Políticas internas de disciplina, seguridad y cumplimiento organizacional"
+          ]
+        }
+      ];
+
+      const govTabsEl = document.getElementById("govTabs");
+      const govPanelEl = document.getElementById("govPanel");
+      let activeGovId = "reestructuracion";
+
+      function renderGov() {
+        govTabsEl.innerHTML = govData.map(g => `
+          <button class="gov-tab ${g.id === activeGovId ? 'active' : ''}" data-gov="${g.id}">
+            ${g.tab}
+          </button>
+        `).join("");
+
+        govTabsEl.querySelectorAll(".gov-tab").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeGovId = btn.dataset.gov;
+            renderGov();
+          });
+        });
+
+        const g = govData.find(x => x.id === activeGovId);
+        govPanelEl.innerHTML = `
+          <div class="gov-panel-main">
+            <h4>${g.title}</h4>
+            <p>${g.desc}</p>
+          </div>
+          <div class="gov-deliverables">
+            <div class="gov-deliverables-title">Entregables de Formalización</div>
+            <ul>${g.deliverables.map(d => `<li>${d}</li>`).join("")}</ul>
+          </div>
+        `;
+      }
+
+      // --- Interactive Org Chart ---
+      const orgDetails = {
+        dir: "<strong>Dirección General:</strong> Visibilidad ejecutiva en tiempo real (P&amp;L, flujo de caja, reservas fiscales y aprobación de políticas corporativas).",
+        contabilidad: "<strong>Contador Interno (Dpto. Contabilidad Interna):</strong> Responsable integral de Libros Fiscales, declaraciones de IVA/ISLR/IGTF/Municipales y conciliación tributaria (Módulos E y F).",
+        ventas: "<strong>Jefe de Ventas y Fuerza de Vendedores (Dpto. Ventas y Cobranzas):</strong> Políticas comerciales claras, metas de cobranza y plan de expansión de cartera de clientes (Módulo A).",
+        inventarios: "<strong>Jefe de Almacén y Vigilante (Dpto. Inventarios y Seguridad):</strong> Kardex valorado, recepciones/despachos y control estricto de acceso físico a áreas restringidas (Módulo D)."
+      };
+
+      const orgInfoStripEl = document.getElementById("orgInfoStrip");
+      document.querySelectorAll("#orgChartSvg .org-node").forEach(node => {
+        node.addEventListener("click", () => {
+          document.querySelectorAll("#orgChartSvg .org-node").forEach(n => n.classList.remove("active"));
+          node.classList.add("active");
+          orgInfoStripEl.innerHTML = orgDetails[node.dataset.org] || orgDetails.dir;
+        });
+      });
+
+      // --- Slide Presentation Mode ---
+      const slides = Array.from(document.querySelectorAll(".slide-unit"));
+      const hudDotsEl = document.getElementById("hudDots");
+      const hudCounterEl = document.getElementById("hudCounter");
+      const prevSlideBtn = document.getElementById("prevSlideBtn");
+      const nextSlideBtn = document.getElementById("nextSlideBtn");
+      let currentSlideIdx = 0;
+
+      function updateSlideView() {
+        slides.forEach((s, i) => s.classList.toggle("slide-active", i === currentSlideIdx));
+        const title = slides[currentSlideIdx]?.dataset.slideTitle || "";
+        hudCounterEl.textContent = `${currentSlideIdx + 1} / ${slides.length} · ${title}`;
+        prevSlideBtn.disabled = currentSlideIdx === 0;
+        nextSlideBtn.disabled = currentSlideIdx === slides.length - 1;
+        hudDotsEl.innerHTML = slides.map((s, i) =>
+          `<button class="hud-dot ${i === currentSlideIdx ? 'active' : ''}" data-s="${i}" title="${s.dataset.slideTitle}"></button>`
+        ).join("");
+        hudDotsEl.querySelectorAll(".hud-dot").forEach(dot => {
+          dot.addEventListener("click", () => {
+            currentSlideIdx = Number(dot.dataset.s);
+            updateSlideView();
+          });
+        });
+      }
+
+      function setPresentationMode(active) {
+        document.body.classList.toggle("presentation-mode", active);
+        if (active) {
+          currentSlideIdx = 0;
+          updateSlideView();
+        } else {
+          slides.forEach(s => s.classList.remove("slide-active"));
+        }
+      }
+
+      document.getElementById("toggleSlideMode").addEventListener("click", () => {
+        setPresentationMode(!document.body.classList.contains("presentation-mode"));
+      });
+      document.getElementById("exitSlideBtn").addEventListener("click", () => setPresentationMode(false));
+      prevSlideBtn.addEventListener("click", () => {
+        if (currentSlideIdx > 0) { currentSlideIdx--; updateSlideView(); }
+      });
+      nextSlideBtn.addEventListener("click", () => {
+        if (currentSlideIdx < slides.length - 1) { currentSlideIdx++; updateSlideView(); }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!document.body.classList.contains("presentation-mode")) return;
+        if (e.key === "Escape") setPresentationMode(false);
+        if (e.key === "ArrowRight" || e.key === "PageDown") {
+          if (currentSlideIdx < slides.length - 1) { currentSlideIdx++; updateSlideView(); }
+        }
+        if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          if (currentSlideIdx > 0) { currentSlideIdx--; updateSlideView(); }
+        }
+      });
+
+      // Touch swipe navigation for mobile Presentation Mode
+      let touchStartX = 0;
+      let touchStartY = 0;
+      document.addEventListener("touchstart", (e) => {
+        if (!document.body.classList.contains("presentation-mode")) return;
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
+
+      document.addEventListener("touchend", (e) => {
+        if (!document.body.classList.contains("presentation-mode")) return;
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        const dy = e.changedTouches[0].screenY - touchStartY;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0 && currentSlideIdx < slides.length - 1) { currentSlideIdx++; updateSlideView(); }
+          if (dx > 0 && currentSlideIdx > 0) { currentSlideIdx--; updateSlideView(); }
+        }
+      }, { passive: true });
+
+      // Init
+      renderModuleTabs();
+      renderModuleDetail();
+      renderFlow();
+      renderGov();
+      renderPhases();
+    })();
+  </script>
+</body>
+</html>
